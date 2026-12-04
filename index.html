@@ -130,6 +130,9 @@
   <link rel="icon" href="Ad'slogo.png" type="image/png" />
   <link rel="preload" as="image" href="profile_hero.png" fetchpriority="high" />
 
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" />
@@ -157,7 +160,119 @@
     :root {
       --font-heading: 'JetBrains Mono', monospace, sans-serif;
       --font-sans: 'Poppins', 'PoppinsLocal', system-ui, -apple-system, sans-serif;
-      --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
+
+      /* transitions-polish motion-token scale */
+      --duration-stagger: 40ms;
+      --duration-micro: 80ms;
+      --duration-quick: 150ms;
+      --duration-fast: 250ms;
+      --duration-medium: 350ms;
+      --duration-slow: 400ms;
+      --duration-very-slow: 500ms;
+
+      --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-in-out: ease-in-out;
+      --ease-out: ease-out;
+      --ease-linear: linear;
+      --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
+      --ease-bounce-strong: cubic-bezier(0.34, 3.85, 0.64, 1);
+
+      --distance-micro: 4px;
+      --distance-small: 6px;
+      --distance-base: 8px;
+      --distance-medium: 12px;
+      --distance-large: 30px;
+
+      --scale-large: 0.96;
+      --scale-medium: 0.97;
+      --scale-small: 0.98;
+      --scale-tiny: 0.99;
+
+      --blur-small: 2px;
+      --blur-medium: 3px;
+      --blur-large: 8px;
+
+      /* transitions-dev universal semantic tokens */
+      --resize-dur: 300ms;
+      --resize-ease: var(--ease-smooth-out);
+      --digit-dur: var(--duration-very-slow);
+      --digit-distance: var(--distance-base);
+      --digit-stagger: 70ms;
+      --digit-blur: var(--blur-small);
+      --digit-ease: cubic-bezier(0.34, 1.45, 0.64, 1);
+      --digit-dir-x: 0;
+      --digit-dir-y: 1;
+      --badge-slide-dur: 260ms;
+      --badge-pop-dur: var(--duration-very-slow);
+      --badge-pop-close-dur: 180ms;
+      --badge-fade-dur: var(--duration-slow);
+      --badge-fade-close-dur: 180ms;
+      --badge-blur: var(--blur-small);
+      --badge-offset-x: -8.2px;
+      --badge-offset-y: 12.4px;
+      --badge-slide-ease: var(--ease-smooth-out);
+      --badge-pop-ease: var(--ease-bounce);
+      --badge-close-ease: cubic-bezier(0.4, 0, 0.2, 1);
+      --text-swap-dur: var(--duration-quick);
+      --text-swap-translate-y: var(--distance-micro);
+      --text-swap-blur: var(--blur-small);
+      --text-swap-ease: var(--ease-in-out);
+      --dropdown-open-dur: var(--duration-fast);
+      --dropdown-close-dur: var(--duration-quick);
+      --dropdown-pre-scale: var(--scale-medium);
+      --dropdown-closing-scale: var(--scale-tiny);
+      --dropdown-ease: var(--ease-smooth-out);
+      --modal-open-dur: var(--duration-fast);
+      --modal-close-dur: var(--duration-quick);
+      --modal-scale: var(--scale-large);
+      --modal-scale-close: var(--scale-large);
+      --modal-ease: var(--ease-smooth-out);
+      --panel-open-dur: var(--duration-slow);
+      --panel-close-dur: var(--duration-medium);
+      --panel-translate-y: 100px;
+      --panel-blur: var(--blur-small);
+      --panel-ease: var(--ease-smooth-out);
+      --page-slide-dur: var(--duration-fast);
+      --page-fade-dur: var(--duration-fast);
+      --page-slide-distance: var(--distance-base);
+      --page-blur: var(--blur-medium);
+      --page-stagger: 0ms;
+      --page-exit-enabled: 1;
+      --page-slide-ease: var(--ease-smooth-out);
+      --page-fade-ease: var(--ease-smooth-out);
+      --icon-swap-dur: var(--duration-fast);
+      --icon-swap-blur: var(--blur-small);
+      --icon-swap-start-scale: 0.25;
+      --icon-swap-ease: var(--ease-in-out);
+      --check-opacity-dur: 550ms;
+      --check-rotate-dur: 550ms;
+      --check-rotate-from: 80deg;
+      --check-bob-dur: 450ms;
+      --check-y-amount: 40px;
+      --check-blur-dur: var(--duration-very-slow);
+      --check-blur-from: 10px;
+      --check-path-dur: 550ms;
+      --check-path-delay: var(--duration-micro);
+      --check-ease-out: var(--ease-smooth-out);
+      --check-ease-opacity: var(--ease-smooth-out);
+      --check-ease-rotate: var(--ease-smooth-out);
+      --check-ease-bob: cubic-bezier(0.34, 1.35, 0.64, 1);
+      --check-ease-path: var(--ease-smooth-out);
+      --avatar-lift: -4px;
+      --avatar-dur: 320ms;
+      --avatar-scale: 1.05;
+      --avatar-falloff: 0.45;
+      --avatar-ease-in: var(--ease-smooth-out);
+      --avatar-ease-out: var(--ease-bounce-strong);
+      --shake-distance: var(--distance-small);
+      --shake-overshoot: var(--distance-micro);
+      --shake-dur-a: var(--duration-micro);
+      --shake-dur-b: 60ms;
+      --shake-ease: var(--ease-smooth-out);
+      --revert-hold: 3000ms;
+      --revert-dur: 280ms;
+
+      --ease-fluid: var(--ease-smooth-out);
 
       --text-xs: 0.75rem;
       --text-sm: 0.875rem;
@@ -599,10 +714,94 @@
       color: #ffffff;
       border-color: rgba(255, 255, 255, 0.12);
     }
-    [data-theme="dark"] .sun-icon { display: block; }
-    [data-theme="dark"] .moon-icon { display: none; }
-    [data-theme="light"] .sun-icon { display: none; }
-    [data-theme="light"] .moon-icon { display: block; }
+
+    /* transitions-dev: Icon swap */
+    .t-icon-swap {
+      position: relative;
+      display: inline-grid;
+      place-items: center;
+    }
+    .t-icon-swap .t-icon {
+      grid-area: 1 / 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition:
+        opacity   var(--icon-swap-dur) var(--icon-swap-ease),
+        filter    var(--icon-swap-dur) var(--icon-swap-ease),
+        transform var(--icon-swap-dur) var(--icon-swap-ease);
+      will-change: opacity, filter, transform;
+    }
+    .t-icon-swap[data-state="a"] .t-icon[data-icon="a"],
+    .t-icon-swap[data-state="b"] .t-icon[data-icon="b"] {
+      opacity: 1;
+      filter: blur(0);
+      transform: scale(1);
+    }
+    .t-icon-swap[data-state="a"] .t-icon[data-icon="b"],
+    .t-icon-swap[data-state="b"] .t-icon[data-icon="a"] {
+      opacity: 0;
+      filter: blur(var(--icon-swap-blur));
+      transform: scale(var(--icon-swap-start-scale));
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .t-icon-swap .t-icon { transition: none !important; }
+    }
+
+    /* transitions-dev: Text states swap */
+    .t-text-swap {
+      display: inline-block;
+      transform: translateY(0);
+      filter: blur(0);
+      opacity: 1;
+      transition:
+        transform var(--text-swap-dur) var(--text-swap-ease),
+        filter    var(--text-swap-dur) var(--text-swap-ease),
+        opacity   var(--text-swap-dur) var(--text-swap-ease);
+      will-change: transform, filter, opacity;
+    }
+    .t-text-swap.is-exit {
+      transform: translateY(calc(var(--text-swap-translate-y) * -1));
+      filter: blur(var(--text-swap-blur));
+      opacity: 0;
+    }
+    .t-text-swap.is-enter-start {
+      transform: translateY(var(--text-swap-translate-y));
+      filter: blur(var(--text-swap-blur));
+      opacity: 0;
+      transition: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .t-text-swap { transition: none !important; }
+    }
+
+    /* transitions-dev: Modal open / close */
+    .t-modal {
+      transform-origin: center;
+      transform: scale(var(--modal-scale));
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        transform var(--modal-open-dur) var(--modal-ease),
+        opacity   var(--modal-open-dur) var(--modal-ease);
+      will-change: transform, opacity;
+    }
+    .t-modal.is-open {
+      transform: scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .t-modal.is-closing {
+      transform: scale(var(--modal-scale-close));
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        transform var(--modal-close-dur) var(--modal-ease),
+        opacity   var(--modal-close-dur) var(--modal-ease);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .t-modal { transition: none !important; }
+    }
 
     .nav-menu-toggle {
       display: none;
@@ -647,12 +846,13 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.35s var(--ease-fluid), visibility 0.35s var(--ease-fluid);
+      transition: opacity var(--panel-close-dur) var(--panel-ease), visibility var(--panel-close-dur) var(--panel-ease);
     }
     .mobile-nav-overlay.is-open {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
+      transition: opacity var(--panel-open-dur) var(--panel-ease), visibility var(--panel-open-dur) var(--panel-ease);
     }
     .mobile-nav-list {
       display: flex;
@@ -662,19 +862,19 @@
     }
     .mobile-nav-item {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.45s var(--ease-fluid), transform 0.45s var(--ease-fluid);
+      transform: translateY(var(--distance-medium));
+      transition: opacity var(--duration-fast) var(--ease-smooth-out), transform var(--duration-fast) var(--ease-smooth-out);
     }
     .mobile-nav-overlay.is-open .mobile-nav-item {
       opacity: 1;
       transform: translateY(0);
     }
-    .mobile-nav-overlay.is-open .mobile-nav-item:nth-child(1) { transition-delay: 60ms; }
-    .mobile-nav-overlay.is-open .mobile-nav-item:nth-child(2) { transition-delay: 110ms; }
-    .mobile-nav-overlay.is-open .mobile-nav-item:nth-child(3) { transition-delay: 160ms; }
-    .mobile-nav-overlay.is-open .mobile-nav-item:nth-child(4) { transition-delay: 210ms; }
-    .mobile-nav-overlay.is-open .mobile-nav-item:nth-child(5) { transition-delay: 260ms; }
-    .mobile-nav-overlay.is-open .mobile-nav-item:nth-child(6) { transition-delay: 310ms; }
+    .mobile-nav-overlay.is-open .mobile-nav-item:nth-child(1) { transition-delay: calc(var(--duration-stagger) * 1); }
+    .mobile-nav-overlay.is-open .mobile-nav-item:nth-child(2) { transition-delay: calc(var(--duration-stagger) * 2); }
+    .mobile-nav-overlay.is-open .mobile-nav-item:nth-child(3) { transition-delay: calc(var(--duration-stagger) * 3); }
+    .mobile-nav-overlay.is-open .mobile-nav-item:nth-child(4) { transition-delay: calc(var(--duration-stagger) * 4); }
+    .mobile-nav-overlay.is-open .mobile-nav-item:nth-child(5) { transition-delay: calc(var(--duration-stagger) * 5); }
+    .mobile-nav-overlay.is-open .mobile-nav-item:nth-child(6) { transition-delay: calc(var(--duration-stagger) * 6); }
 
     .mobile-nav-link {
       font-family: var(--font-heading);
@@ -926,17 +1126,10 @@
       border: 1px solid var(--line);
     }
 
-    /* Core stack marquee */
+    /* Core stack marquee (restored 45x45 original styling) */
     .marquee-section {
       padding-top: var(--space-300);
       border-top: 1px solid var(--line);
-    }
-    .marquee-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-100);
-      margin-bottom: var(--space-100);
     }
     .marquee-label {
       font-family: var(--font-heading);
@@ -945,40 +1138,26 @@
       text-transform: uppercase;
       letter-spacing: 0.1em;
       color: var(--muted);
-    }
-    .marquee-toggle {
-      font-family: var(--font-heading);
-      font-size: var(--text-xs);
-      color: var(--muted);
-      padding: 3px 9px;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      background: var(--surface);
-      transition: color 0.2s var(--ease-fluid), border-color 0.2s var(--ease-fluid);
-    }
-    .marquee-toggle:hover {
-      color: var(--head-solid);
-      border-color: var(--sub);
+      margin-bottom: var(--space-100);
     }
     .marquee-container {
       overflow: hidden;
       white-space: nowrap;
       position: relative;
       width: 100%;
-      padding-block: var(--space-75);
-      mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-      -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+      padding-block: var(--space-100);
+      mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
     }
     .marquee-track {
       display: flex;
       align-items: center;
-      gap: var(--space-200);
+      gap: var(--space-300);
       width: max-content;
       will-change: transform;
-      animation: marquee-scroll 26s linear infinite;
+      animation: marquee-scroll 24s var(--ease-linear) infinite;
     }
-    .marquee-container:hover .marquee-track,
-    .marquee-container.is-paused .marquee-track {
+    .marquee-container:hover .marquee-track {
       animation-play-state: paused;
     }
     @keyframes marquee-scroll {
@@ -990,11 +1169,11 @@
       display: flex;
       align-items: center;
       gap: var(--space-100);
-      padding: var(--space-75) var(--space-200);
+      padding: var(--space-100) var(--space-200);
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      transition: border-color 0.25s var(--ease-fluid), transform 0.25s var(--ease-fluid);
+      border-radius: var(--radius-lg);
+      transition: border-color var(--duration-fast) var(--ease-smooth-out), transform var(--duration-fast) var(--ease-smooth-out);
       flex-shrink: 0;
     }
     .tech-marquee-badge:hover {
@@ -1003,8 +1182,8 @@
     }
     .tech-marquee-badge img,
     .tech-marquee-badge svg {
-      width: 32px;
-      height: 32px;
+      width: 45px;
+      height: 45px;
       object-fit: contain;
       flex-shrink: 0;
     }
@@ -1778,12 +1957,13 @@
       visibility: hidden;
       pointer-events: none;
       background: var(--bg);
-      transition: opacity 240ms var(--ease-fluid), visibility 240ms var(--ease-fluid);
+      transition: opacity var(--modal-close-dur) var(--modal-ease), visibility var(--modal-close-dur) var(--modal-ease);
     }
     .project-gallery-modal-overlay.active {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
+      transition: opacity var(--modal-open-dur) var(--modal-ease), visibility var(--modal-open-dur) var(--modal-ease);
     }
     .project-gallery-modal-overlay .gallery-modal-backdrop {
       position: absolute;
@@ -1878,14 +2058,16 @@
       opacity: 0;
       visibility: hidden;
       z-index: 0;
-      transition: opacity 260ms var(--ease-fluid), transform 260ms var(--ease-fluid);
-      transform: scale(0.99);
+      filter: blur(var(--page-blur));
+      transition: opacity var(--page-fade-dur) var(--page-fade-ease), transform var(--page-slide-dur) var(--page-slide-ease), filter var(--page-fade-dur) var(--page-fade-ease);
+      transform: translateX(var(--page-slide-distance));
     }
     .project-gallery-stage .gal-slide.active {
       opacity: 1;
       visibility: visible;
       z-index: 1;
-      transform: scale(1);
+      filter: blur(0);
+      transform: translateX(0);
     }
     .project-gallery-stage .gal-img {
       position: absolute;
@@ -2027,7 +2209,7 @@
       transform: scale(1.7);
     }
 
-    /* Lightbox modals */
+    /* Lightbox modals (asymmetric open 250ms / close 150ms via transitions-dev) */
     .lightbox-modal {
       position: fixed;
       inset: 0;
@@ -2040,12 +2222,13 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.25s var(--ease-fluid), visibility 0.25s var(--ease-fluid);
+      transition: opacity var(--modal-close-dur) var(--modal-ease), visibility var(--modal-close-dur) var(--modal-ease);
     }
     .lightbox-modal.is-open {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
+      transition: opacity var(--modal-open-dur) var(--modal-ease), visibility var(--modal-open-dur) var(--modal-ease);
     }
     .lightbox-backdrop {
       position: absolute;
@@ -2064,11 +2247,6 @@
       display: flex;
       flex-direction: column;
       overscroll-behavior: contain;
-      transform: scale(0.96) translateY(8px);
-      transition: transform 0.25s var(--ease-fluid);
-    }
-    .lightbox-modal.is-open .lightbox-content {
-      transform: scale(1) translateY(0);
     }
     .lightbox-header {
       display: flex;
@@ -2121,14 +2299,11 @@
       margin-bottom: 4px;
     }
 
-    /* Scroll reveal and text scramble */
+    /* Scroll reveal fallback (visible by default; GSAP controls entrance when loaded) */
     .reveal {
-      opacity: 0;
-      transform: translateY(16px);
-      will-change: transform, opacity;
-      transition: opacity 0.65s var(--ease-fluid), transform 0.65s var(--ease-fluid);
+      opacity: 1;
+      transform: none;
     }
-    .reveal.active { opacity: 1; transform: translateY(0); }
 
     .encrypted-char-scrambled {
       color: var(--muted);
@@ -2144,10 +2319,10 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .reveal { opacity: 1; transform: none; transition: none; }
-      .tagline-word { opacity: 1; transition: none; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .tagline-word { opacity: 1 !important; transition: none !important; }
       .marquee-track { animation: none; flex-wrap: wrap; width: auto; }
-      .marquee-dup, .marquee-toggle { display: none; }
+      .marquee-dup { display: none; }
       .loader-logo-blob, .loader-logo-blob::before, .loader-logo-img, .loader .text span, .loader .line::after { animation: none; }
     }
 
@@ -2227,20 +2402,26 @@
 
     <div class="nav-actions">
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">
-        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="5"></circle>
-          <line x1="12" y1="1" x2="12" y2="3"></line>
-          <line x1="12" y1="21" x2="12" y2="23"></line>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-          <line x1="1" y1="12" x2="3" y2="12"></line>
-          <line x1="21" y1="12" x2="23" y2="12"></line>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-        </svg>
-        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
+        <span class="t-icon-swap" id="theme-icon-swap" data-state="a" aria-hidden="true">
+          <span class="t-icon" data-icon="a">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </span>
+          <span class="t-icon" data-icon="b">
+            <svg viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+        </span>
       </button>
 
       <a href="#contact" class="nav-cta">
@@ -2273,7 +2454,7 @@
     <div class="mobile-nav-actions">
       <button type="button" class="btn-primary" id="mobile-resume-btn">View Resume PDF</button>
       <button type="button" class="btn-secondary copy-email-btn" data-email="adeptswe@gmail.com">
-        <span class="copy-email-label">Copy adeptswe@gmail.com</span>
+        <span class="copy-email-label t-text-swap">Copy adeptswe@gmail.com</span>
       </button>
     </div>
   </div>
@@ -2320,7 +2501,7 @@
                   <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                 </svg>
-                <span class="copy-email-label">Copy Email</span>
+                <span class="copy-email-label t-text-swap">Copy Email</span>
               </button>
             </div>
 
@@ -2372,11 +2553,8 @@
 
         <!-- Core stack marquee -->
         <div class="marquee-section">
-          <div class="marquee-header">
-            <p class="marquee-label">Core stack</p>
-            <button type="button" class="marquee-toggle" id="marquee-toggle" aria-pressed="false" aria-label="Pause stack ticker">Pause</button>
-          </div>
-          <div class="marquee-container" id="marquee-container">
+          <p class="marquee-label">Core stack</p>
+          <div class="marquee-container">
             <div class="marquee-track">
               <div class="tech-marquee-badge">
                 <svg viewBox="0 0 100 100" fill="none" stroke="#61DAFB" stroke-width="5" aria-hidden="true">
@@ -2388,31 +2566,31 @@
                 <span class="tech-marquee-name" translate="no">React</span>
               </div>
               <div class="tech-marquee-badge">
-                <img src="typescript_5968381.webp" alt="TypeScript" width="32" height="32" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='typescript_5968381.png';" />
+                <img src="typescript_5968381.webp" alt="TypeScript" width="45" height="45" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='typescript_5968381.png';" />
                 <span class="tech-marquee-name" translate="no">TypeScript</span>
               </div>
               <div class="tech-marquee-badge">
-                <img src="nodej.webp" alt="Node.js" width="32" height="32" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='nodej.png';" />
+                <img src="nodej.webp" alt="Node.js" width="45" height="45" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='nodej.png';" />
                 <span class="tech-marquee-name" translate="no">Node.js</span>
               </div>
               <div class="tech-marquee-badge">
-                <img src="mongodb.webp" alt="MongoDB" width="32" height="32" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='mongodb.png';" />
+                <img src="mongodb.webp" alt="MongoDB" width="45" height="45" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='mongodb.png';" />
                 <span class="tech-marquee-name" translate="no">MongoDB</span>
               </div>
               <div class="tech-marquee-badge">
-                <img src="Vite.webp" alt="Vite" width="32" height="32" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='Vite.png';" />
+                <img src="Vite.webp" alt="Vite" width="45" height="45" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='Vite.png';" />
                 <span class="tech-marquee-name" translate="no">Vite</span>
               </div>
               <div class="tech-marquee-badge">
-                <img src="pnpm.webp" alt="pnpm" width="32" height="32" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='pnpm.png';" />
+                <img src="pnpm.webp" alt="pnpm" width="45" height="45" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='pnpm.png';" />
                 <span class="tech-marquee-name" translate="no">pnpm</span>
               </div>
               <div class="tech-marquee-badge">
-                <img src="linu.webp" alt="Linux" width="32" height="32" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='linu.png';" />
+                <img src="linu.webp" alt="Linux" width="45" height="45" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='linu.png';" />
                 <span class="tech-marquee-name" translate="no">Linux</span>
               </div>
               <div class="tech-marquee-badge">
-                <img src="EJS.webp" alt="EJS" width="32" height="32" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='EJS.png';" />
+                <img src="EJS.webp" alt="EJS" width="45" height="45" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='EJS.png';" />
                 <span class="tech-marquee-name" translate="no">EJS</span>
               </div>
 
@@ -2426,31 +2604,31 @@
                 <span class="tech-marquee-name" translate="no">React</span>
               </div>
               <div class="tech-marquee-badge marquee-dup" aria-hidden="true">
-                <img src="typescript_5968381.webp" alt="" width="32" height="32" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='typescript_5968381.png';" />
+                <img src="typescript_5968381.webp" alt="" width="45" height="45" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='typescript_5968381.png';" />
                 <span class="tech-marquee-name" translate="no">TypeScript</span>
               </div>
               <div class="tech-marquee-badge marquee-dup" aria-hidden="true">
-                <img src="nodej.webp" alt="" width="32" height="32" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='nodej.png';" />
+                <img src="nodej.webp" alt="" width="45" height="45" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='nodej.png';" />
                 <span class="tech-marquee-name" translate="no">Node.js</span>
               </div>
               <div class="tech-marquee-badge marquee-dup" aria-hidden="true">
-                <img src="mongodb.webp" alt="" width="32" height="32" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='mongodb.png';" />
+                <img src="mongodb.webp" alt="" width="45" height="45" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='mongodb.png';" />
                 <span class="tech-marquee-name" translate="no">MongoDB</span>
               </div>
               <div class="tech-marquee-badge marquee-dup" aria-hidden="true">
-                <img src="Vite.webp" alt="" width="32" height="32" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='Vite.png';" />
+                <img src="Vite.webp" alt="" width="45" height="45" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='Vite.png';" />
                 <span class="tech-marquee-name" translate="no">Vite</span>
               </div>
               <div class="tech-marquee-badge marquee-dup" aria-hidden="true">
-                <img src="pnpm.webp" alt="" width="32" height="32" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='pnpm.png';" />
+                <img src="pnpm.webp" alt="" width="45" height="45" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='pnpm.png';" />
                 <span class="tech-marquee-name" translate="no">pnpm</span>
               </div>
               <div class="tech-marquee-badge marquee-dup" aria-hidden="true">
-                <img src="linu.webp" alt="" width="32" height="32" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='linu.png';" />
+                <img src="linu.webp" alt="" width="45" height="45" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='linu.png';" />
                 <span class="tech-marquee-name" translate="no">Linux</span>
               </div>
               <div class="tech-marquee-badge marquee-dup" aria-hidden="true">
-                <img src="EJS.webp" alt="" width="32" height="32" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='EJS.png';" />
+                <img src="EJS.webp" alt="" width="45" height="45" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='EJS.png';" />
                 <span class="tech-marquee-name" translate="no">EJS</span>
               </div>
             </div>
@@ -2553,7 +2731,7 @@
 
             <div class="project-content">
               <div class="project-meta-row">
-                <span class="project-context-badge">Offline-first app</span>
+                <span class="project-context-badge">Personal side project</span>
                 <span class="repo-status-badge">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
                   Private repo, docs live
@@ -3048,7 +3226,7 @@
                 </svg>
               </a>
               <button type="button" class="btn-secondary copy-email-btn" data-email="adeptswe@gmail.com">
-                <span class="copy-email-label">Copy Email</span>
+                <span class="copy-email-label t-text-swap">Copy Email</span>
               </button>
               <a href="https://github.com/Adeoye100" target="_blank" rel="noopener noreferrer" class="btn-secondary">
                 View GitHub
@@ -3127,7 +3305,7 @@
   <div id="project-gallery-modal" class="project-gallery-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="gallery-title-text" aria-describedby="gallery-subtitle-text">
     <div class="gallery-modal-backdrop" id="gallery-modal-backdrop"></div>
 
-    <div class="project-gallery-shell">
+    <div class="project-gallery-shell t-modal" id="project-gallery-shell">
       <div class="project-gallery-header">
         <span class="section-tag">Project Gallery</span>
         <h3 id="gallery-title-text" class="panel-heading">Project Title</h3>
@@ -3155,7 +3333,7 @@
   <!-- PDF viewer modal -->
   <div id="pdf-lightbox" class="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="pdf-title" aria-hidden="true">
     <div class="lightbox-backdrop" id="pdf-backdrop"></div>
-    <div class="lightbox-content" style="width: min(92vw, 900px); height: 85vh; padding: var(--space-200);">
+    <div class="lightbox-content t-modal" id="pdf-modal-surface" style="width: min(92vw, 900px); height: 85vh; padding: var(--space-200);">
       <div class="lightbox-header" style="padding-bottom: var(--space-100); border-bottom: 1px solid var(--line);">
         <h3 id="pdf-title" class="lightbox-title">Document</h3>
         <div style="display: flex; gap: var(--space-100); align-items: center;">
@@ -3179,7 +3357,7 @@
   <!-- Privacy and site notice modal -->
   <div id="notice-lightbox" class="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="notice-title" aria-hidden="true">
     <div class="lightbox-backdrop" id="notice-backdrop"></div>
-    <div class="lightbox-content" style="width: min(92vw, 540px); padding: var(--space-300);">
+    <div class="lightbox-content t-modal" id="notice-modal-surface" style="width: min(92vw, 540px); padding: var(--space-300);">
       <div class="lightbox-header" style="padding-bottom: var(--space-100); border-bottom: 1px solid var(--line);">
         <h3 id="notice-title" class="lightbox-title">Privacy and site notice</h3>
         <button type="button" class="lightbox-close-btn" id="notice-close" aria-label="Close site notice">
@@ -3214,13 +3392,17 @@
         setTimeout(() => { liveStatus.textContent = msg; }, 20);
       }
 
-      // Theme toggle
+      // Theme toggle with transitions-dev icon swap
       const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeIconSwap = document.getElementById('theme-icon-swap');
       const htmlEl = document.documentElement;
 
       function syncThemeMeta(theme) {
         if (themeColorMeta) {
           themeColorMeta.setAttribute('content', theme === 'light' ? '#faf9f5' : '#141413');
+        }
+        if (themeIconSwap) {
+          themeIconSwap.setAttribute('data-state', theme === 'light' ? 'b' : 'a');
         }
       }
 
@@ -3239,7 +3421,127 @@
         });
       }
 
-      // Preloader dismissal (restored)
+      // Token timing helpers for transitions-dev
+      const rootStyle = getComputedStyle(document.documentElement);
+      const modalCloseMs = parseFloat(rootStyle.getPropertyValue('--modal-close-dur')) || 150;
+      const textSwapMs = parseFloat(rootStyle.getPropertyValue('--text-swap-dur')) || 150;
+
+      function swapText(el, nextText) {
+        if (!el) return;
+        if (reducedMotion) {
+          el.textContent = nextText;
+          return;
+        }
+        el.classList.add('is-exit');
+        setTimeout(() => {
+          el.textContent = nextText;
+          el.classList.remove('is-exit');
+          el.classList.add('is-enter-start');
+          void el.offsetHeight;
+          el.classList.remove('is-enter-start');
+        }, textSwapMs);
+      }
+
+      // Minimal GSAP entrance and scroll choreography
+      const hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+      let heroAnimated = false;
+
+      function playHeroTimeline() {
+        if (!hasGsap || reducedMotion || heroAnimated) return;
+        heroAnimated = true;
+        const heroTargets = [
+          '.hero-status-pill',
+          '.hero-headline',
+          '.hero-sub',
+          '.hero-actions',
+          '.hero-quick-links',
+          '.hero-metrics .metric-cell',
+          '.hero-portrait-card',
+          '.marquee-section'
+        ];
+        const tl = window.gsap.timeline({
+          defaults: { ease: 'power3.out', duration: 0.5 }
+        });
+        tl.from('.hero-status-pill', { y: 12, autoAlpha: 0, duration: 0.35 })
+          .from('.hero-headline', { y: 16, autoAlpha: 0 }, '-=0.22')
+          .from('.hero-sub', { y: 14, autoAlpha: 0 }, '-=0.32')
+          .from('.hero-actions', { y: 12, autoAlpha: 0 }, '-=0.32')
+          .from('.hero-quick-links', { y: 10, autoAlpha: 0, duration: 0.35 }, '-=0.28')
+          .from('.hero-metrics .metric-cell', { y: 14, autoAlpha: 0, stagger: 0.05, duration: 0.4 }, '-=0.28')
+          .from('.hero-portrait-card', { y: 16, scale: 0.985, autoAlpha: 0, duration: 0.55 }, 0.1)
+          .from('.marquee-section', { y: 12, autoAlpha: 0, duration: 0.4 }, '-=0.3')
+          .add(() => {
+            window.gsap.set(heroTargets, { clearProps: 'transform,opacity,visibility' });
+          });
+      }
+
+      function initGsapAnimations() {
+        if (!hasGsap || reducedMotion) return;
+        window.gsap.registerPlugin(window.ScrollTrigger);
+
+        const mm = window.gsap.matchMedia();
+        mm.add('(prefers-reduced-motion: no-preference)', () => {
+          // Section headers subtle reveal
+          window.gsap.utils.toArray('main section:not(#hero):not(#tagline-reveal) .section-label, main section:not(#hero):not(#tagline-reveal) .section-subtitle').forEach((el) => {
+            window.gsap.from(el, {
+              y: 12,
+              autoAlpha: 0,
+              duration: 0.45,
+              ease: 'power2.out',
+              clearProps: 'transform',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 90%',
+                once: true
+              }
+            });
+          });
+
+          // Batched card reveals across the entire page
+          const revealCards = window.gsap.utils.toArray('.reveal');
+          if (revealCards.length) {
+            window.gsap.set(revealCards, { y: 18, autoAlpha: 0 });
+            window.ScrollTrigger.batch(revealCards, {
+              start: 'top 90%',
+              once: true,
+              onEnter: (batch) => {
+                window.gsap.to(batch, {
+                  y: 0,
+                  autoAlpha: 1,
+                  duration: 0.55,
+                  stagger: 0.06,
+                  ease: 'power3.out',
+                  clearProps: 'transform'
+                });
+              }
+            });
+          }
+
+          // Tagline word-by-word reveal driven by ScrollTrigger
+          const taglineWordsList = window.gsap.utils.toArray('#tagline-target .tagline-word');
+          if (taglineWordsList.length) {
+            window.gsap.to(taglineWordsList, {
+              opacity: 1,
+              duration: 0.45,
+              stagger: 0.04,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: '#tagline-reveal',
+                start: 'top 80%',
+                once: true
+              }
+            });
+          }
+
+          // Deep-link hash navigation refresh
+          window.addEventListener('hashchange', () => {
+            setTimeout(() => window.ScrollTrigger.refresh(), 80);
+          });
+        });
+      }
+
+      // Preloader dismissal with exact 5-second load delay
+      const PRELOADER_DELAY_MS = 5000;
       const preloader = document.getElementById('preloader');
       function dismissPreloader() {
         if (!preloader || preloader.classList.contains('preloader-hidden')) return;
@@ -3249,27 +3551,33 @@
           if (preloader.parentNode) preloader.parentNode.removeChild(preloader);
         }, 850);
         initHeaderAndHeroDecryption();
+        playHeroTimeline();
+        if (hasGsap && window.ScrollTrigger) {
+          setTimeout(() => window.ScrollTrigger.refresh(), 120);
+        }
+      }
+
+      // Prepare tagline spans before GSAP attaches
+      const taglineTarget = document.getElementById('tagline-target');
+      if (taglineTarget) {
+        const words = taglineTarget.innerText.trim().split(/\s+/);
+        taglineTarget.innerHTML = words.map(word => '<span class="tagline-word">' + word + '</span>').join(' ');
+      }
+
+      initGsapAnimations();
+
+      function schedulePreloaderDismissal() {
+        const remaining = Math.max(0, PRELOADER_DELAY_MS - Math.round(performance.now()));
+        setTimeout(dismissPreloader, remaining);
       }
 
       if (reducedMotion) {
         dismissPreloader();
       } else if (document.readyState === 'complete') {
-        setTimeout(dismissPreloader, 350);
+        schedulePreloaderDismissal();
       } else {
-        window.addEventListener('load', () => setTimeout(dismissPreloader, 350), { once: true });
-        setTimeout(dismissPreloader, 1000);
-      }
-
-      // Marquee pause control
-      const marqueeContainer = document.getElementById('marquee-container');
-      const marqueeToggle = document.getElementById('marquee-toggle');
-      if (marqueeContainer && marqueeToggle) {
-        marqueeToggle.addEventListener('click', () => {
-          const paused = marqueeContainer.classList.toggle('is-paused');
-          marqueeToggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
-          marqueeToggle.setAttribute('aria-label', paused ? 'Resume stack ticker' : 'Pause stack ticker');
-          marqueeToggle.textContent = paused ? 'Play' : 'Pause';
-        });
+        window.addEventListener('load', schedulePreloaderDismissal, { once: true });
+        setTimeout(dismissPreloader, PRELOADER_DELAY_MS + 1000);
       }
 
       // Mobile navigation drawer
@@ -3322,12 +3630,14 @@
         trackedSections.forEach(sec => navSpy.observe(sec));
       }
 
-      // Copy email
+      // Copy email with transitions-dev text swap
       document.querySelectorAll('.copy-email-btn').forEach(btn => {
+        let resetTimer = null;
         btn.addEventListener('click', async () => {
           const email = btn.getAttribute('data-email') || 'adeptswe@gmail.com';
           const label = btn.querySelector('.copy-email-label') || btn;
-          const originalText = label.textContent;
+          const originalText = btn.getAttribute('data-original-label') || label.textContent;
+          btn.setAttribute('data-original-label', originalText);
           try {
             if (navigator.clipboard && navigator.clipboard.writeText) {
               await navigator.clipboard.writeText(email);
@@ -3341,12 +3651,13 @@
               document.execCommand('copy');
               document.body.removeChild(ta);
             }
+            if (resetTimer) clearTimeout(resetTimer);
             btn.classList.add('is-copied');
-            label.textContent = 'Copied Email';
+            swapText(label, 'Copied Email');
             announce('Email address copied to clipboard.');
-            setTimeout(() => {
+            resetTimer = setTimeout(() => {
               btn.classList.remove('is-copied');
-              label.textContent = originalText;
+              swapText(label, originalText);
             }, 2200);
           } catch (e) {
             window.location.href = 'mailto:' + email;
@@ -3354,53 +3665,23 @@
         });
       });
 
-      // Tagline word-by-word scroll reveal
-      const taglineTarget = document.getElementById('tagline-target');
-      if (taglineTarget) {
-        const words = taglineTarget.innerText.trim().split(/\s+/);
-        taglineTarget.innerHTML = words.map(word => '<span class="tagline-word">' + word + '</span>').join(' ');
-      }
+      // Fallback tagline reveal when GSAP is unavailable
+      if (!hasGsap) {
+        const taglineWords = document.querySelectorAll('.tagline-word');
+        const wordObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('active');
+              wordObserver.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: '0px 0px -15% 0px', threshold: 0.4 });
 
-      // Scroll reveal observer
-      const revealEls = Array.from(document.querySelectorAll('.reveal'));
-      const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, { rootMargin: '120px 0px 120px 0px', threshold: 0.01 });
-
-      function revealVisibleNow() {
-        const vh = window.innerHeight || 900;
-        revealEls.forEach(el => {
-          if (el.classList.contains('active')) return;
-          if (el.getBoundingClientRect().top <= vh + 120) {
-            el.classList.add('active');
-            revealObserver.unobserve(el);
-          }
+        taglineWords.forEach((word, idx) => {
+          word.style.transitionDelay = (idx * 35) + 'ms';
+          wordObserver.observe(word);
         });
       }
-
-      revealEls.forEach(el => revealObserver.observe(el));
-      revealVisibleNow();
-      window.addEventListener('hashchange', () => setTimeout(revealVisibleNow, 60));
-
-      const taglineWords = document.querySelectorAll('.tagline-word');
-      const wordObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-            wordObserver.unobserve(entry.target);
-          }
-        });
-      }, { rootMargin: '0px 0px -15% 0px', threshold: 0.4 });
-
-      taglineWords.forEach((word, idx) => {
-        word.style.transitionDelay = (idx * 35) + 'ms';
-        wordObserver.observe(word);
-      });
 
       // Encrypted text reveal
       const ENCRYPTED_CHARSET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%&*+-=";
@@ -3530,7 +3811,7 @@
         },
         'nexos': {
           title: 'Nexos developer workspace',
-          subtitle: 'OFFLINE-FIRST WORKSPACE | 6 SCREENS',
+          subtitle: 'PERSONAL SIDE PROJECT | 6 SCREENS',
           slides: [
             {
               src: '01_Nexos-kanbaan.webp',
@@ -3640,6 +3921,7 @@
         const galleryData = projectGalleries[key];
         if (!galleryData) return;
         const modal = document.getElementById('project-gallery-modal');
+        const shell = document.getElementById('project-gallery-shell');
         const titleEl = document.getElementById('gallery-title-text');
         const subtitleEl = document.getElementById('gallery-subtitle-text');
         const closeBtn = document.getElementById('gallery-modal-close-btn');
@@ -3654,6 +3936,10 @@
 
         renderProjectGallery(galleryData);
         modal.classList.add('active');
+        if (shell) {
+          shell.classList.remove('is-closing');
+          shell.classList.add('is-open');
+        }
         document.body.classList.add('gallery-open');
         if (closeBtn) closeBtn.focus({ preventScroll: true });
       };
@@ -3665,6 +3951,12 @@
 
       window.closeProjectGallery = function() {
         const modal = document.getElementById('project-gallery-modal');
+        const shell = document.getElementById('project-gallery-shell');
+        if (shell) {
+          shell.classList.remove('is-open');
+          shell.classList.add('is-closing');
+          setTimeout(() => shell.classList.remove('is-closing'), modalCloseMs);
+        }
         if (modal) modal.classList.remove('active');
         document.body.classList.remove('gallery-open');
         activeProjectGallery = null;
@@ -3713,8 +4005,9 @@
         });
       });
 
-      // PDF modal
+      // PDF modal (transitions-dev open 250ms / close 150ms)
       const pdfModal = document.getElementById('pdf-lightbox');
+      const pdfSurface = document.getElementById('pdf-modal-surface');
       const pdfIframe = document.getElementById('pdf-iframe');
       const pdfTitle = document.getElementById('pdf-title');
       const pdfDownload = document.getElementById('pdf-download-btn');
@@ -3728,16 +4021,25 @@
         pdfDownload.href = pdfUrl;
         pdfDownload.style.display = showDownload ? 'inline-flex' : 'none';
         pdfModal.classList.add('is-open');
+        if (pdfSurface) {
+          pdfSurface.classList.remove('is-closing');
+          pdfSurface.classList.add('is-open');
+        }
         pdfModal.setAttribute('aria-hidden', 'false');
         document.body.classList.add('lightbox-open');
         if (pdfCloseBtn) pdfCloseBtn.focus({ preventScroll: true });
       };
 
       window.closePdfModal = function() {
+        if (pdfSurface) {
+          pdfSurface.classList.remove('is-open');
+          pdfSurface.classList.add('is-closing');
+          setTimeout(() => pdfSurface.classList.remove('is-closing'), modalCloseMs);
+        }
         pdfModal.classList.remove('is-open');
         pdfModal.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('lightbox-open');
-        setTimeout(() => { pdfIframe.src = 'about:blank'; }, 300);
+        setTimeout(() => { pdfIframe.src = 'about:blank'; }, modalCloseMs + 80);
         if (pdfReturnFocus && typeof pdfReturnFocus.focus === 'function') {
           pdfReturnFocus.focus({ preventScroll: true });
         }
@@ -3756,8 +4058,9 @@
         });
       });
 
-      // Privacy and site notice modal
+      // Privacy and site notice modal (transitions-dev open 250ms / close 150ms)
       const noticeModal = document.getElementById('notice-lightbox');
+      const noticeSurface = document.getElementById('notice-modal-surface');
       const openNoticeBtn = document.getElementById('open-notice-btn');
       const closeNoticeBtn = document.getElementById('notice-close');
       let noticeReturnFocus = null;
@@ -3765,12 +4068,21 @@
       function openNoticeModal() {
         noticeReturnFocus = document.activeElement;
         noticeModal.classList.add('is-open');
+        if (noticeSurface) {
+          noticeSurface.classList.remove('is-closing');
+          noticeSurface.classList.add('is-open');
+        }
         noticeModal.setAttribute('aria-hidden', 'false');
         document.body.classList.add('lightbox-open');
         closeNoticeBtn?.focus({ preventScroll: true });
       }
 
       function closeNoticeModal() {
+        if (noticeSurface) {
+          noticeSurface.classList.remove('is-open');
+          noticeSurface.classList.add('is-closing');
+          setTimeout(() => noticeSurface.classList.remove('is-closing'), modalCloseMs);
+        }
         noticeModal.classList.remove('is-open');
         noticeModal.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('lightbox-open');
