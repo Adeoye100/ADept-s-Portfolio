@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>404 — Page not found | Adeoye Opeyemi</title>
+  <link rel="icon" href="Ad'slogo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-heading: 'JetBrains Mono', monospace, sans-serif;
+      --font-sans: 'Poppins', system-ui, -apple-system, sans-serif;
+      --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    [data-theme="dark"] {
+      --bg: #141413;
+      --surface: #1c1c1a;
+      --line: #2e2d29;
+      --sub: #b0aba2;
+      --head: #faf9f5;
+      --accent: #f5a65c;
+      --accent-hover: #e2944a;
+      --accent-text: #141413;
+    }
+    [data-theme="light"] {
+      --bg: #faf9f5;
+      --surface: #f0eee6;
+      --line: #e2ddd1;
+      --sub: #55514a;
+      --head: #141413;
+      --accent: #d97724;
+      --accent-hover: #be6318;
+      --accent-text: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--sub);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      width: min(100%, 520px);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 40px 32px;
+      text-align: center;
+    }
+    .code {
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      color: var(--head);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+    p {
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    a {
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 8px;
+      transition: all 0.2s var(--ease-fluid);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: 1px solid var(--accent);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--head);
+      border: 1px solid var(--line);
+    }
+    .btn-secondary:hover {
+      border-color: var(--head);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="code">Error 404</p>
+    <h1>Page not found.</h1>
+    <p>The link you followed may have moved or does not exist. Return to the main portfolio to review projects, experience, or download the resume.</p>
+    <div class="actions">
+      <a href="/" class="btn-primary">Back to portfolio</a>
+      <a href="Resume_01.pdf" class="btn-secondary">View resume PDF</a>
+    </div>
+  </main>
+</body>
+</html>
