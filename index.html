@@ -1240,8 +1240,13 @@
     /* Projects */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-400);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-300);
+    }
+    @media (max-width: 1120px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
     .project-card {
       background: var(--card-bg);
@@ -2646,15 +2651,82 @@
             <p class="section-label">Selected work</p>
             <h2 class="section-title">Projects I have built.</h2>
             <p class="section-subtitle">
-              Three projects covering trademark clearance, an offline-first developer workspace, and a point-of-sale ledger.
+              Four projects covering an AI study and exam platform, trademark clearance, an offline-first developer workspace, and a point-of-sale ledger.
             </p>
           </div>
         </div>
 
         <div class="projects-grid">
 
-          <!-- Forge Global IP Research Platform -->
+          <!-- Somma Study Partner (#1 Flagship Project) -->
           <article class="project-card project-card--featured reveal">
+            <button type="button" class="project-mockup-wrapper" data-gallery-key="somma" aria-label="Open gallery for Somma Study Partner">
+              <img src="Selected work04_Somma.webp" alt="Somma Study Partner landing page and live timed practice exam interface" class="project-mockup-img" width="1879" height="942" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='Selected work04_Somma.png';" />
+              <span class="project-mockup-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <span>2 screens</span>
+              </span>
+            </button>
+
+            <div class="project-content">
+              <div class="project-meta-row">
+                <span class="project-context-badge">Live production SaaS</span>
+                <span class="repo-status-badge">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                  Live app &amp; docs
+                </span>
+              </div>
+
+              <h3 class="project-title">Somma Study Partner</h3>
+              <p class="project-description">
+                An AI study and timed examination platform live at soma-study-partner.vercel.app. Students upload lecture PDFs, Word notes, or photos of handwritten pages and get timed practice exams with fact-checked reference links instead of unverified chat answers.
+              </p>
+
+              <div class="case-notes">
+                <p class="case-note">Runs browser-first PDF and DOCX extraction, client-side face, gaze, and audio proctoring with automatic post-exam deletion, and a zero-AI Community Exam Marketplace so students keep practicing after their starter quota.</p>
+                <p class="case-note">Built with React, TypeScript, Express, Supabase Postgres with Row Level Security, Clerk authentication via a custom Vercel Edge proxy, Upstash Redis rate limiting, and OpenRouter/Gemini fallback pipelines.</p>
+              </div>
+
+              <div class="project-tags">
+                <span class="tag-pill" translate="no">React</span>
+                <span class="tag-pill" translate="no">TypeScript</span>
+                <span class="tag-pill" translate="no">Node.js</span>
+                <span class="tag-pill" translate="no">Express</span>
+                <span class="tag-pill" translate="no">Supabase RLS</span>
+                <span class="tag-pill" translate="no">Clerk</span>
+                <span class="tag-pill" translate="no">Redis</span>
+                <span class="tag-pill">Client-Side CV</span>
+              </div>
+
+              <div class="project-btn-row">
+                <a href="https://soma-study-partner.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-card-solid" aria-label="Visit live website for Somma Study Partner">
+                  <span>Visit Live Site</span>
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="3" y1="8" x2="13" y2="8"></line>
+                    <polyline points="9 4 13 8 9 12"></polyline>
+                  </svg>
+                </a>
+                <a href="https://sommadoc.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-card-outline" aria-label="Read documentation and legal reference for Somma Study Partner">
+                  <span>Read Docs</span>
+                </a>
+                <button type="button" class="btn-card-gallery" data-gallery-key="somma" aria-label="Open gallery for Somma Study Partner">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                  </svg>
+                  <span>View Gallery (2)</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Forge Global IP Research Platform -->
+          <article class="project-card reveal">
             <button type="button" class="project-mockup-wrapper" data-gallery-key="iprp" aria-label="Open gallery for Forge Global IP Research Platform">
               <img src="IPRPLandingPage.webp" alt="Forge Global IP Research Platform interface" class="project-mockup-img" width="1902" height="921" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='IPRPLandingPage.png';" />
               <span class="project-mockup-badge">
@@ -3193,7 +3265,7 @@
           <div class="faq-item reveal">
             <h3 class="faq-q">How do you share updates and docs?</h3>
             <p class="faq-a">
-              I write API and setup docs alongside the code (like the Nexos and Sanfaani doc sites), keep commit histories readable, and post regular async updates.
+              I write API, legal, and setup docs alongside the code (like the Somma, Nexos, and Sanfaani doc sites), keep commit histories readable, and post regular async updates.
             </p>
           </div>
 
@@ -3817,6 +3889,22 @@
 
       // Project galleries
       const projectGalleries = {
+        'somma': {
+          title: 'Somma Study Partner',
+          subtitle: 'LIVE PRODUCTION SAAS | 2 SCREENS',
+          slides: [
+            {
+              src: 'Selected work04_Somma.webp',
+              title: 'Landing page and interactive exam preview',
+              caption: 'Live at <a href="https://soma-study-partner.vercel.app" target="_blank" rel="noopener noreferrer">soma-study-partner.vercel.app</a> with full legal and architecture docs at <a href="https://sommadoc.vercel.app" target="_blank" rel="noopener noreferrer">sommadoc.vercel.app</a>.'
+            },
+            {
+              src: 'Selected work04_loginpage.webp',
+              title: 'Production Clerk sign-in and account protection',
+              caption: 'First-party Vercel /__clerk auth proxy with Google OAuth, 3-layer zero-SMS abuse protection, and monochrome Warm Obsidian design.'
+            }
+          ]
+        },
         'iprp': {
           title: 'Forge Global IP Research Platform',
           subtitle: 'LIVE CLIENT SITE | 4 SCREENS',
