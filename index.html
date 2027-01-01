@@ -2624,7 +2624,7 @@
                 <div class="metric-label">Shipped and documented projects</div>
               </div>
               <div class="metric-cell">
-                <div class="metric-val">2+</div>
+                <div class="metric-val" id="experience-years">2+</div>
                 <div class="metric-label">Years of experience</div>
               </div>
               <div class="metric-cell">
@@ -3460,7 +3460,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 Adeoye Opeyemi. All rights reserved.</p>
+        <p>&copy; <span id="copyright-year">2027</span> Adeoye Opeyemi. All rights reserved.</p>
         <div style="display: flex; gap: var(--space-300); align-items: center;">
           <button type="button" class="footer-legal-btn" id="open-notice-btn">Privacy and site notice</button>
           <a href="#hero" class="footer-legal-btn">
@@ -3559,6 +3559,21 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      // Dynamic copyright year and July-based years of experience
+      const now = new Date();
+      const currentYear = now.getFullYear();
+      const copyrightYearEl = document.getElementById('copyright-year');
+      if (copyrightYearEl) {
+        copyrightYearEl.textContent = String(currentYear);
+      }
+      const experienceYearsEl = document.getElementById('experience-years');
+      if (experienceYearsEl) {
+        const expStartYear = 2024;
+        const expIncrementMonth = 6; // July (0-indexed: 0 = Jan, 6 = Jul)
+        const computedYears = (currentYear - expStartYear) - (now.getMonth() < expIncrementMonth ? 1 : 0);
+        experienceYearsEl.textContent = Math.max(2, computedYears) + '+';
+      }
+
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const liveStatus = document.getElementById('live-status');
       const themeColorMeta = document.getElementById('theme-color-meta');
