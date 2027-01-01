@@ -58,16 +58,22 @@
           ],
           "knowsAbout": [
             "TypeScript",
+            "JavaScript",
+            "Python",
+            "SQL",
+            "Bash",
             "React",
             "Node.js",
             "Express",
+            "PostgreSQL",
+            "Supabase RLS",
             "MongoDB",
-            "Supabase",
-            "REST APIs",
-            "Yjs",
-            "WebRTC",
-            "Cybersecurity",
-            "Software Architecture"
+            "Upstash Redis",
+            "LLM Pipelines",
+            "RBAC",
+            "Audit Logging",
+            "Rate Limiting",
+            "SIEM and Log Triage"
           ]
         },
         {
@@ -86,7 +92,7 @@
               "name": "What tools do you use most?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "React, TypeScript, and Vite on the frontend, with Node.js, Express, MongoDB, and Supabase on the backend. I have also shipped projects with Yjs, IndexedDB, WebRTC, PartyKit, and Gemini AI."
+                "text": "TypeScript, React, Node.js, Express, PostgreSQL with Supabase RLS, MongoDB, and Upstash Redis, along with OpenRouter and Gemini LLM pipelines, RBAC, rate limiting, and audit logging."
               }
             },
             {
@@ -1375,22 +1381,11 @@
       font-size: var(--text-sm);
       color: var(--sub);
       line-height: 1.6;
-      margin-bottom: var(--space-200);
-    }
-
-    .case-notes {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-75);
       margin-bottom: var(--space-300);
-      padding-top: var(--space-200);
-      border-top: 1px solid var(--line);
       flex-grow: 1;
     }
-    .case-note {
-      font-size: var(--text-xs);
-      line-height: 1.6;
-      color: var(--body);
+    .project-card--featured .project-description {
+      flex-grow: 0;
     }
 
     .project-tags {
@@ -1545,6 +1540,12 @@
       flex-grow: 1;
     }
     .timeline-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .references-note {
+      margin-top: var(--space-300);
+      font-family: var(--font-heading);
+      font-size: var(--text-xs);
+      color: var(--muted);
+    }
 
     /* Tagline reveal */
     #tagline-reveal {
@@ -1619,7 +1620,7 @@
     }
     .skills-matrix {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 1fr;
       gap: var(--space-200);
     }
     .skill-group {
@@ -1711,6 +1712,45 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+    }
+    .cert-tracks-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-200);
+      margin-top: var(--space-300);
+    }
+    .cert-track-card {
+      background: var(--surface);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius-lg);
+      padding: var(--space-200) var(--space-300);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-200);
+      flex-wrap: wrap;
+    }
+    .cert-track-title {
+      font-family: var(--font-heading);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--head-solid);
+    }
+    .cert-track-sub {
+      font-size: var(--text-xs);
+      color: var(--sub);
+      margin-top: 2px;
+    }
+    .cert-track-pill {
+      font-family: var(--font-heading);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-subtle);
+      border: 1px solid rgba(245, 166, 92, 0.28);
+      padding: 3px 10px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
     }
 
     /* Principles */
@@ -2289,6 +2329,25 @@
       transform: rotate(90deg);
     }
     .lightbox-body { position: relative; width: 100%; }
+    .doc-img-wrap {
+      display: none;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      border-radius: var(--radius-md);
+      background: rgba(0, 0, 0, 0.28);
+      padding: var(--space-100);
+      text-align: center;
+    }
+    .doc-img-preview {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      margin-inline: auto;
+      border-radius: var(--radius-sm);
+      object-fit: contain;
+    }
     .notice-body {
       padding-top: var(--space-200);
       display: flex;
@@ -2341,6 +2400,7 @@
       .steps-grid { grid-template-columns: 1fr; }
       .about-grid { grid-template-columns: 1fr; gap: var(--space-400); }
       .certs-grid { grid-template-columns: 1fr; }
+      .cert-tracks-row { grid-template-columns: 1fr; }
       .strengths-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .faq-grid { grid-template-columns: 1fr; }
     }
@@ -2458,7 +2518,7 @@
       <li class="mobile-nav-item"><a href="#contact" class="mobile-nav-link">Contact</a></li>
     </ul>
     <div class="mobile-nav-actions">
-      <button type="button" class="btn-primary" id="mobile-resume-btn">View Resume PDF</button>
+      <button type="button" class="btn-primary" id="mobile-resume-btn">View Resume</button>
       <button type="button" class="btn-secondary copy-email-btn" data-email="adeptswe@gmail.com">
         <span class="copy-email-label t-text-swap">Copy adeptswe@gmail.com</span>
       </button>
@@ -2493,7 +2553,7 @@
                   <polyline points="9 4 13 8 9 12"></polyline>
                 </svg>
               </a>
-              <button type="button" class="btn-secondary pdf-trigger" data-pdf-url="Resume_01.pdf" data-pdf-title="Adeoye Opeyemi Resume" data-pdf-download="true">
+              <button type="button" class="btn-secondary pdf-trigger" data-pdf-url="resume_02.jpg" data-pdf-title="Adeoye Opeyemi Resume" data-pdf-download="true">
                 View Resume
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -2528,7 +2588,7 @@
 
             <div class="hero-metrics" aria-label="Background highlights">
               <div class="metric-cell">
-                <div class="metric-val">3</div>
+                <div class="metric-val">4</div>
                 <div class="metric-label">Shipped and documented projects</div>
               </div>
               <div class="metric-cell">
@@ -2683,23 +2743,17 @@
 
               <h3 class="project-title">Somma Study Partner</h3>
               <p class="project-description">
-                An AI study and timed examination platform live at soma-study-partner.vercel.app. Students upload lecture PDFs, Word notes, or photos of handwritten pages and get timed practice exams with fact-checked reference links instead of unverified chat answers.
+                An AI study and timed examination platform live at soma-study-partner.vercel.app. Built with TypeScript, Express, Supabase RLS, Upstash Redis rate limiting, and OpenRouter/Gemini fallback pipelines to turn lecture notes into timed practice exams with verified reference links.
               </p>
-
-              <div class="case-notes">
-                <p class="case-note">Runs browser-first PDF and DOCX extraction, client-side face, gaze, and audio proctoring with automatic post-exam deletion, and a zero-AI Community Exam Marketplace so students keep practicing after their starter quota.</p>
-                <p class="case-note">Built with React, TypeScript, Express, Supabase Postgres with Row Level Security, Clerk authentication via a custom Vercel Edge proxy, Upstash Redis rate limiting, and OpenRouter/Gemini fallback pipelines.</p>
-              </div>
 
               <div class="project-tags">
                 <span class="tag-pill" translate="no">React</span>
                 <span class="tag-pill" translate="no">TypeScript</span>
-                <span class="tag-pill" translate="no">Node.js</span>
                 <span class="tag-pill" translate="no">Express</span>
                 <span class="tag-pill" translate="no">Supabase RLS</span>
+                <span class="tag-pill" translate="no">Upstash Redis</span>
+                <span class="tag-pill" translate="no">OpenRouter / Gemini</span>
                 <span class="tag-pill" translate="no">Clerk</span>
-                <span class="tag-pill" translate="no">Redis</span>
-                <span class="tag-pill">Client-Side CV</span>
               </div>
 
               <div class="project-btn-row">
@@ -2752,11 +2806,6 @@
               <p class="project-description">
                 A trademark research and brand protection site live at fgiprp.com. It replaces manual USPTO registry checks, renewal spreadsheets, and gazette tracking with automated search and risk scoring.
               </p>
-
-              <div class="case-notes">
-                <p class="case-note">Scores visual, phonetic, and semantic trademark similarity alongside Nice Class overlap, then exports PDF reports clients can keep on file.</p>
-                <p class="case-note">Runs on React, TypeScript, Node.js, MongoDB, Supabase Auth, Forge API, and Resend with role-separated access and audit logs.</p>
-              </div>
 
               <div class="project-tags">
                 <span class="tag-pill" translate="no">React</span>
@@ -2816,11 +2865,6 @@
                 A productivity and task workspace that works offline and connects directly to GitHub repositories.
               </p>
 
-              <div class="case-notes">
-                <p class="case-note">Keeps local state in IndexedDB with Yjs CRDTs, then syncs across phones and laptops over WebRTC and PartyKit.</p>
-                <p class="case-note">Pairs a GitHub-linked Kanban board and PR blocking with habit tracking and Gemini AI standup generation from repo activity.</p>
-              </div>
-
               <div class="project-tags">
                 <span class="tag-pill" translate="no">React</span>
                 <span class="tag-pill" translate="no">TypeScript</span>
@@ -2879,11 +2923,6 @@
                 A front-desk web app that replaces paper tickets and notebooks for charging bays, coworking desks, and inventory sales.
               </p>
 
-              <div class="case-notes">
-                <p class="case-note">Logs each step in one chain: service intake, payment, thermal or QR receipt, and a shared daily audit log.</p>
-                <p class="case-note">Built with React, Node.js, Express, MongoDB, and Supabase, with staff roles and bay capacity limits for shift tracking.</p>
-              </div>
-
               <div class="project-tags">
                 <span class="tag-pill" translate="no">React</span>
                 <span class="tag-pill" translate="no">Node.js</span>
@@ -2929,11 +2968,11 @@
             </p>
           </div>
           <div style="display: flex; gap: var(--space-100); flex-wrap: wrap;">
-            <button type="button" class="btn-secondary pdf-trigger" data-pdf-url="Resume_01.pdf" data-pdf-title="Adeoye Opeyemi Resume" data-pdf-download="true">
+            <button type="button" class="btn-secondary pdf-trigger" data-pdf-url="resume_02.jpg" data-pdf-title="Adeoye Opeyemi Resume" data-pdf-download="true">
               Preview Resume
             </button>
-            <a href="Resume_01.pdf" download class="btn-primary">
-              Download PDF
+            <a href="resume_02.jpg" download="Adeoye_Opeyemi_Resume.jpg" class="btn-primary">
+              Download Resume
             </a>
           </div>
         </div>
@@ -2943,7 +2982,7 @@
             <div>
               <div class="timeline-top">
                 <span class="timeline-type">Experience</span>
-                <span class="timeline-date">Since 2024</span>
+                <span class="timeline-date">2024 - Present</span>
               </div>
               <h3 class="timeline-role">Junior Software Engineer</h3>
               <p class="timeline-org">Daratim IT</p>
@@ -2968,13 +3007,14 @@
               <h3 class="timeline-role">Intern Software Engineer</h3>
               <p class="timeline-org">Sanfaani SaaS Ecosystem</p>
               <p class="timeline-desc">
-                Worked with senior developers on web application features, front-desk UI improvements, and replacing manual record tracking.
+                Engineered React &amp; Express front-desk workflows with role-based access (RBAC) and immutable daily audit logs, replacing manual paper tracking.
               </p>
             </div>
             <div class="timeline-tags">
               <span class="tag-pill" translate="no">React</span>
               <span class="tag-pill" translate="no">Express</span>
-              <span class="tag-pill" translate="no">MongoDB</span>
+              <span class="tag-pill" translate="no">RBAC</span>
+              <span class="tag-pill">Audit Logs</span>
               <span class="tag-pill" translate="no">Supabase</span>
             </div>
           </article>
@@ -2983,9 +3023,9 @@
             <div>
               <div class="timeline-top">
                 <span class="timeline-type">Education</span>
-                <span class="timeline-date">Since 2024</span>
+                <span class="timeline-date">2024 - 2028 (Expected)</span>
               </div>
-              <h3 class="timeline-role">B.Sc. Software Engineering</h3>
+              <h3 class="timeline-role">B.Sc. Software Engineering (Expected 2028)</h3>
               <p class="timeline-org">Thomas Adewumi University, GPA 4.46 / 5.0</p>
               <p class="timeline-desc">
                 Undergraduate degree in progress. Coursework covers algorithms, data structures, software architecture, distributed systems, and security.
@@ -2999,6 +3039,7 @@
             </div>
           </article>
         </div>
+        <p class="references-note">References available upon request.</p>
       </div>
     </section>
 
@@ -3064,50 +3105,36 @@
 
           <div class="skills-matrix reveal" aria-label="Technical skills">
             <div class="skill-group">
-              <h3 class="skill-group-title">Frontend</h3>
+              <h3 class="skill-group-title">Languages &amp; Core</h3>
               <div class="skill-pills">
-                <span class="skill-pill" translate="no">React</span>
                 <span class="skill-pill" translate="no">TypeScript</span>
                 <span class="skill-pill" translate="no">JavaScript</span>
-                <span class="skill-pill" translate="no">Vite</span>
-                <span class="skill-pill" translate="no">EJS</span>
-                <span class="skill-pill">CSS</span>
+                <span class="skill-pill" translate="no">Python (2027)</span>
+                <span class="skill-pill" translate="no">SQL</span>
+                <span class="skill-pill" translate="no">Bash</span>
               </div>
             </div>
 
             <div class="skill-group">
-              <h3 class="skill-group-title">Backend and data</h3>
+              <h3 class="skill-group-title">Frontend &amp; Backend</h3>
               <div class="skill-pills">
+                <span class="skill-pill" translate="no">React</span>
                 <span class="skill-pill" translate="no">Node.js</span>
                 <span class="skill-pill" translate="no">Express</span>
-                <span class="skill-pill">REST APIs</span>
+                <span class="skill-pill" translate="no">PostgreSQL (Supabase RLS)</span>
                 <span class="skill-pill" translate="no">MongoDB</span>
-                <span class="skill-pill" translate="no">Supabase</span>
-                <span class="skill-pill">Audit Logs</span>
+                <span class="skill-pill" translate="no">Upstash Redis</span>
               </div>
             </div>
 
             <div class="skill-group">
-              <h3 class="skill-group-title">Sync and AI</h3>
+              <h3 class="skill-group-title">AI &amp; Security</h3>
               <div class="skill-pills">
-                <span class="skill-pill" translate="no">Yjs</span>
-                <span class="skill-pill" translate="no">IndexedDB</span>
-                <span class="skill-pill" translate="no">WebRTC</span>
-                <span class="skill-pill" translate="no">PartyKit</span>
-                <span class="skill-pill" translate="no">Gemini AI</span>
-                <span class="skill-pill" translate="no">Resend</span>
-              </div>
-            </div>
-
-            <div class="skill-group">
-              <h3 class="skill-group-title">Security and tools</h3>
-              <div class="skill-pills">
+                <span class="skill-pill" translate="no">LLM Pipelines (Gemini/OpenRouter)</span>
                 <span class="skill-pill" translate="no">RBAC</span>
-                <span class="skill-pill">Input Validation</span>
-                <span class="skill-pill">Testing</span>
-                <span class="skill-pill" translate="no">Git &amp; GitHub</span>
-                <span class="skill-pill" translate="no">Linux</span>
-                <span class="skill-pill" translate="no">pnpm</span>
+                <span class="skill-pill">Audit Logging</span>
+                <span class="skill-pill">Rate Limiting</span>
+                <span class="skill-pill" translate="no">SIEM/Log Triage</span>
               </div>
             </div>
           </div>
@@ -3164,6 +3191,23 @@
                 </div>
               </button>
             </article>
+          </div>
+
+          <div class="cert-tracks-row reveal" aria-label="Upcoming certification tracks">
+            <div class="cert-track-card">
+              <div>
+                <h3 class="cert-track-title">Blue Team &amp; SOC Cyber Ranges</h3>
+                <p class="cert-track-sub">Defensive security labs, SIEM, and log triage certification track.</p>
+              </div>
+              <span class="cert-track-pill">Upcoming track</span>
+            </div>
+            <div class="cert-track-card">
+              <div>
+                <h3 class="cert-track-title">AI Engineering Certifications</h3>
+                <p class="cert-track-sub">Production LLM pipelines, evaluation, and applied AI engineering track.</p>
+              </div>
+              <span class="cert-track-pill">Upcoming track</span>
+            </div>
           </div>
         </div>
       </div>
@@ -3244,7 +3288,7 @@
           <div class="faq-item reveal">
             <h3 class="faq-q">What tools do you use most?</h3>
             <p class="faq-a">
-              React, TypeScript, and Vite on the frontend, with Node.js, Express, MongoDB, and Supabase on the backend. I have also built with Yjs, IndexedDB, WebRTC, PartyKit, and Gemini AI.
+              TypeScript, React, Node.js, Express, PostgreSQL with Supabase RLS, MongoDB, and Upstash Redis, along with OpenRouter and Gemini LLM pipelines, RBAC, rate limiting, and audit logging.
             </p>
           </div>
 
@@ -3356,7 +3400,7 @@
           <div class="footer-link-group">
             <a href="#about">About</a>
             <a href="#faq">FAQ</a>
-            <button type="button" class="pdf-trigger" data-pdf-url="Resume_01.pdf" data-pdf-title="Adeoye Opeyemi Resume" data-pdf-download="true">Resume PDF</button>
+            <button type="button" class="pdf-trigger" data-pdf-url="resume_02.jpg" data-pdf-title="Adeoye Opeyemi Resume" data-pdf-download="true">Resume</button>
           </div>
         </div>
       </div>
@@ -3410,8 +3454,8 @@
       <div class="lightbox-header" style="padding-bottom: var(--space-100); border-bottom: 1px solid var(--line);">
         <h3 id="pdf-title" class="lightbox-title">Document</h3>
         <div style="display: flex; gap: var(--space-100); align-items: center;">
-          <a id="pdf-download-btn" href="Resume_01.pdf" download class="btn-card-outline">
-            Download PDF
+          <a id="pdf-download-btn" href="resume_02.jpg" download="Adeoye_Opeyemi_Resume.jpg" class="btn-card-outline">
+            Download Resume
           </a>
           <button type="button" class="lightbox-close-btn" id="pdf-close" aria-label="Close document">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -3423,6 +3467,9 @@
       </div>
       <div class="lightbox-body" style="flex-grow: 1; padding-top: var(--space-100); height: calc(100% - 56px);">
         <iframe id="pdf-iframe" title="Document preview" src="about:blank" style="width: 100%; height: 100%; border: none; border-radius: var(--radius-md);"></iframe>
+        <div id="doc-img-wrap" class="doc-img-wrap">
+          <img id="doc-img-preview" class="doc-img-preview" alt="Document preview" />
+        </div>
       </div>
     </div>
   </div>
@@ -3678,7 +3725,7 @@
       if (mobileResumeBtn) {
         mobileResumeBtn.addEventListener('click', () => {
           setMobileNav(false);
-          openPdfModal('Resume_01.pdf', 'Adeoye Opeyemi Resume', true);
+          openPdfModal('resume_02.jpg', 'Adeoye Opeyemi Resume', true);
         });
       }
 
@@ -4127,20 +4174,38 @@
         });
       });
 
-      // PDF modal (transitions-dev open 250ms / close 150ms)
+      // Document / PDF / Image modal (transitions-dev open 250ms / close 150ms)
       const pdfModal = document.getElementById('pdf-lightbox');
       const pdfSurface = document.getElementById('pdf-modal-surface');
       const pdfIframe = document.getElementById('pdf-iframe');
+      const docImgWrap = document.getElementById('doc-img-wrap');
+      const docImgPreview = document.getElementById('doc-img-preview');
       const pdfTitle = document.getElementById('pdf-title');
       const pdfDownload = document.getElementById('pdf-download-btn');
       const pdfCloseBtn = document.getElementById('pdf-close');
       let pdfReturnFocus = null;
 
-      window.openPdfModal = function(pdfUrl, title, showDownload = true) {
+      window.openPdfModal = function(docUrl, title, showDownload = true) {
+        const isImage = /\.(jpe?g|png|webp|gif|svg)(\?.*)?$/i.test(docUrl || '');
         pdfReturnFocus = document.activeElement;
         pdfTitle.textContent = title;
-        pdfIframe.src = pdfUrl;
-        pdfDownload.href = pdfUrl;
+        if (isImage && docImgWrap && docImgPreview) {
+          pdfIframe.style.display = 'none';
+          pdfIframe.src = 'about:blank';
+          docImgPreview.src = docUrl;
+          docImgPreview.alt = title || 'Document preview';
+          docImgWrap.style.display = 'block';
+          pdfDownload.textContent = 'Download Resume';
+          pdfDownload.setAttribute('download', 'Adeoye_Opeyemi_Resume.jpg');
+        } else {
+          if (docImgWrap) docImgWrap.style.display = 'none';
+          if (docImgPreview) docImgPreview.removeAttribute('src');
+          pdfIframe.style.display = 'block';
+          pdfIframe.src = docUrl;
+          pdfDownload.textContent = 'Download PDF';
+          pdfDownload.setAttribute('download', '');
+        }
+        pdfDownload.href = docUrl;
         pdfDownload.style.display = showDownload ? 'inline-flex' : 'none';
         pdfModal.classList.add('is-open');
         if (pdfSurface) {
@@ -4161,7 +4226,10 @@
         pdfModal.classList.remove('is-open');
         pdfModal.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('lightbox-open');
-        setTimeout(() => { pdfIframe.src = 'about:blank'; }, modalCloseMs + 80);
+        setTimeout(() => {
+          pdfIframe.src = 'about:blank';
+          if (docImgPreview) docImgPreview.removeAttribute('src');
+        }, modalCloseMs + 80);
         if (pdfReturnFocus && typeof pdfReturnFocus.focus === 'function') {
           pdfReturnFocus.focus({ preventScroll: true });
         }
